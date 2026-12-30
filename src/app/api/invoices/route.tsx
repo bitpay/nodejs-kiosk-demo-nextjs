@@ -1,4 +1,5 @@
 import { invoiceService } from '@/services/invoice';
+import logger from '@/utils/logger';
 import { NextRequest, NextResponse } from 'next/server';
 
 export async function GET(req: NextRequest) {
@@ -18,6 +19,15 @@ export async function GET(req: NextRequest) {
       prev,
     });
   } catch (e) {
-    return new Response(JSON.stringify(e), { status: 500 });
+    logger.error({
+      code: 'INVOICE_LIST_FAIL',
+      message: 'Failed to get invoices',
+      context: {
+        errorMessage: e instanceof Error ? e.message : 'Unknown error.',
+        stackTrace: e instanceof Error ? e.stack : undefined,
+      },
+    });
+
+    return NextResponse.json({ error: 'Failed to get invoices' }, { status: 500 });
   }
 }

@@ -17,6 +17,10 @@ describe("Invoices Grid Page", () => {
       })
     ) as jest.Mock;
 
-    render(await Invoices({ searchParams: { page: "1", limit: "10" } }));
+    render(
+      await Invoices({
+        searchParams: Promise.resolve({ page: "1", limit: "10" }),
+      })
+    );
   });
 });
